@@ -135,24 +135,36 @@
   - **Supprimer** : efface les chunks sélectionnés du monde affiché. Ils seront générés à nouveau quand tu y retourneras.
   - **Générer** : crée tout de suite les chunks sélectionnés **qui sont vides**, avec la graine et les réglages du monde affiché (terrain Alpha ou Infdev, hiver...). Les arbres et minerais sont ajoutés là où les chunks voisins existent déjà ; sur les bords, ils le seront quand le jeu générera les voisins.
 - Avant chaque copie ou suppression, les anciens chunks sont **sauvegardés** dans un dossier `chunk-backup-<date>` du monde. Les chunks vides dans la source sont ignorés.
-- La carte montre tout le monde, jusqu'à 2048 x 2048 chunks autour de ta position (les grands mondes sont affichés en plus petit).
+- La carte montre tout le monde, jusqu'à 2048 x 2048 chunks autour de l'endroit regardé (les grands mondes sont affichés en plus petit). Quand tu vas loin, la carte se recharge autour du nouvel endroit.
+- **Molette** : zoom et dézoom (marche maintenant depuis le menu).
+- **Aller à...** : tape des coordonnées X et Z (en blocs) pour sauter directement n'importe où, même aux Far Lands (x = 12 550 820). Pratique avec **Générer** pour créer des chunks là-bas puis les copier ailleurs, par exemple sur un monde Superflat en 0, 0.
+- Quand tu cliques sur Copier, la carte cible se place sur la position du joueur de ce monde.
 - Onglet **Monde** :
   - **renommer** le monde ;
   - changer son **mode d'hiver** : pas d'hiver, hiver, saisons, saisons (mode sûr) ;
   - voir son terrain (Alpha ou Infdev), le jour en cours et la graine ;
+  - **Carte du dessus (PNG)** : image de tout le monde vu du dessus, à 1 pixel par bloc ;
+  - **Rendu isométrique (PNG)** : image isométrique de **tout le monde**, avec la même densité de pixels que Maj + F2 (8 pixels par bloc), quelle que soit sa taille. L'image est écrite morceau par morceau, donc même un très grand monde passe en mémoire (attention, l'image peut faire des dizaines de milliers de pixels de large) ;
+  - les deux images vont dans le dossier `screenshots` (`World1_map_<date>.png`, `World1_iso_<date>.png`), avec une progression affichée pendant le rendu ;
   - **Enregistrer** modifie le `level.dat` (l'ancien est gardé en `level.dat_old`).
 
 ### Génération Infdev 20100415
-- Nouveau bouton **Terrain : Alpha / Infdev 20100415** dans « Créer un nouveau monde ».
+- Nouveau bouton **Terrain : Alpha / Infdev 20100415 / Superflat** dans « Créer un nouveau monde ».
+- **Superflat** : monde tout plat (bedrock, 2 couches de terre, herbe ; le sol est à y = 4), sans arbres ni minerais. On apparaît directement sur le sol. Neige au sol si le monde est en hiver.
 - Le terrain Infdev est le générateur d'origine de la version Infdev du 15 avril 2010, porté depuis le jeu décompilé : grandes falaises, surplombs et îles flottantes, mer au niveau 64, pas de grottes, seulement des minerais et de grands arbres. Les chunks font 128 blocs de haut, comme à l'époque.
 - Le choix est enregistré dans le monde : les nouveaux chunks restent générés en Infdev.
 - Compatible avec le mode hiver (neige au sol en hiver) et les saisons.
+
+### Safe mode
+- **Maj + clic** sur un monde dans la liste le lance en **safe mode** : aucun nouveau chunk n'est généré. Les endroits jamais visités restent vides (du vide), et rien de ce qui s'y passe n'est sauvegardé. Les chunks existants ne sont pas complétés (pas d'arbres ou de minerais ajoutés).
+- « Safe mode » s'affiche en rouge à côté du texte de version en haut à gauche.
+- Pratique pour visiter un monde (ou des chunks copiés, par ex. les Far Lands sur un Superflat) sans le modifier autour.
 
 ### Corrections
 - Écran de mort : le score affichait « &e0 » (bug du jeu original) ; il s'affiche maintenant en jaune.
 
 ### Compatibilité
-- Le protocole multijoueur passe en **version 5**. Tous les joueurs doivent avoir cette version pour jouer ensemble.
+- Le protocole multijoueur passe en **version 6**. Tous les joueurs doivent avoir cette version pour jouer ensemble.
 
 ---
 
@@ -162,7 +174,7 @@
 - **Hauteur du monde doublée : 256 blocs** au lieu de 128 (génération, éclairage, rendu, sauvegarde, arbres, portes...).
 - Les chunks sont chargés autour de **chaque joueur** et déchargés quand ils sont loin de tout le monde, ce qui permet le multijoueur.
 - Correction d'un plantage (*StackOverflowError*) de l'éclairage quand on remplit une très grande zone.
-- **Terrain au choix** à la création : Alpha ou Infdev 20100415 (voir partie 1).
+- **Terrain au choix** à la création : Alpha, Infdev 20100415 ou Superflat (voir partie 1).
 - **Mode hiver au choix** à la création : pas d'hiver, hiver, aléatoire 1/4, saisons, saisons (mode sûr) (voir partie 1).
 - Un **convertisseur de monde** (.bat) transforme une copie d'un monde moddé en monde lisible par le jeu original. Tout ce qui est au-dessus de y=127 est retiré, et le monde de départ n'est jamais modifié.
 
@@ -196,6 +208,8 @@
 - **G** : vol. **Flèche haut/bas** : vitesse de vol.
 - **U** : invincibilité. **Y** : téléportation vers un joueur, d'un joueur vers soi, ou à des coordonnées (voir partie 1).
 - **H** : outil de remplissage. On appuie sur H là où on se trouve (premier coin), on se déplace, puis on rappuie sur H (second coin) : la zone se remplit avec le bloc tenu en main (jusqu'à 1 000 000 de blocs). Maj + H annule.
+  - À la place du deuxième H : **J** remplace **seulement les blocs d'air** ; **B** remplit **sans mettre à jour** les blocs posés ni leurs voisins (le sable ne tombe pas, l'eau ne coule pas, rien ne casse autour).
+  - Avec la **main vide**, le deuxième appui (H ou B) **vide la zone** au lieu de la remplir (J fait comme H).
 - Les cheats peuvent être coupés dans les options. En multijoueur, ils sont réservés aux joueurs de la **liste d'admins** de l'hôte.
 
 ### Inventaires (style Mouse Tweaks)

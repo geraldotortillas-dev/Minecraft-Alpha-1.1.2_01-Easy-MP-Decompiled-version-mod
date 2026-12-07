@@ -135,24 +135,36 @@
   - **Delete**: erases the selected chunks of the shown world. They are generated again when you go back there.
   - **Generate**: creates right away the selected chunks **that are empty**, with the seed and settings of the shown world (Alpha or Infdev terrain, winter...). Trees and ores are added where the neighbouring chunks already exist; on the edges, they will be when the game generates the neighbours.
 - Before every copy or delete, the old chunks are **backed up** in a `chunk-backup-<date>` folder of the world. Chunks that are empty in the source are skipped.
-- The map shows the whole world, up to 2048 x 2048 chunks around your position (big worlds are drawn smaller).
+- The map shows the whole world, up to 2048 x 2048 chunks around the place you look at (big worlds are drawn smaller). When you go far away, the map reloads around the new place.
+- **Mouse wheel**: zoom in and out (now works from the menu).
+- **Go to...**: type X and Z coordinates (in blocks) to jump straight anywhere, even to the Far Lands (x = 12,550,820). Handy with **Generate** to create chunks there and copy them elsewhere, for example to a Superflat world at 0, 0.
+- When you click Copy, the target map moves to the position of that world's player.
 - **World** tab:
   - **rename** the world;
   - change its **winter mode**: not winter, winter, seasons, seasons (safe mode);
   - see its terrain (Alpha or Infdev), current day and seed;
+  - **Top-down map (PNG)**: picture of the whole world seen from above, at 1 pixel per block;
+  - **Isometric render (PNG)**: isometric picture of the **whole world**, with the same pixel density as Shift + F2 (8 pixels per block), whatever its size. The picture is written piece by piece, so even a very big world fits in memory (the picture can be tens of thousands of pixels wide);
+  - both pictures go to the `screenshots` folder (`World1_map_<date>.png`, `World1_iso_<date>.png`), with progress shown while rendering;
   - **Save** updates `level.dat` (the old one is kept as `level.dat_old`).
 
 ### Infdev 20100415 generation
-- New **Terrain: Alpha / Infdev 20100415** button in "Create New World".
+- New **Terrain: Alpha / Infdev 20100415 / Superflat** button in "Create New World".
+- **Superflat**: a completely flat world (bedrock, 2 layers of dirt, grass; the ground is at y = 4), without trees or ores. You spawn right on the ground. Snow on the ground in winter worlds.
 - Infdev terrain is the original generator of the April 15, 2010 Infdev version, ported from the decompiled game: huge cliffs, overhangs and floating islands, sea at level 64, no caves, only ores and big trees. Chunks are 128 blocks high, like back then.
 - The choice is saved in the world: new chunks keep being generated as Infdev.
 - Works with winter mode (snow on the ground in winter) and seasons.
+
+### Safe mode
+- **Shift + click** on a world in the list starts it in **safe mode**: no new chunk is generated. Places never visited stay empty (void), and nothing that happens there is saved. Existing chunks are not completed (no trees or ores added).
+- "Safe mode" is shown in red next to the version text at the top left.
+- Handy to visit a world (or copied chunks, e.g. the Far Lands on a Superflat) without changing what is around.
 
 ### Fixes
 - Death screen: the score showed "&e0" (bug of the original game); it now shows in yellow.
 
 ### Compatibility
-- The multiplayer protocol moves to **version 5**. Every player needs this version to play together.
+- The multiplayer protocol moves to **version 6**. Every player needs this version to play together.
 
 ---
 
@@ -162,7 +174,7 @@
 - **World height doubled: 256 blocks** instead of 128 (generation, lighting, rendering, saving, trees, doors...).
 - Chunks are loaded around **every player** and unloaded when they are far from everyone, which makes multiplayer possible.
 - Fixed a lighting crash (*StackOverflowError*) when filling a very large area.
-- **Terrain of your choice** when creating a world: Alpha or Infdev 20100415 (see part 1).
+- **Terrain of your choice** when creating a world: Alpha, Infdev 20100415 or Superflat (see part 1).
 - **Winter mode of your choice** when creating a world: not winter, winter, random 1/4, seasons, seasons (safe mode) (see part 1).
 - A **world converter** (.bat) turns a copy of a modded world into a world the original game can read. Everything above y=127 is removed, and the source world is never changed.
 
@@ -196,6 +208,8 @@
 - **G**: flight. **Up/Down arrows**: flight speed.
 - **U**: invincibility. **Y**: teleport to a player, bring a player to you, or go to coordinates (see part 1).
 - **H**: fill tool. Press H where you stand (first corner), move, then press H again (second corner): the area is filled with the block in your hand (up to 1,000,000 blocks). Shift + H cancels.
+  - Instead of the second H: **J** only replaces **air blocks**; **B** fills **without updating** the placed blocks or their neighbours (sand doesn't fall, water doesn't flow, nothing breaks around).
+  - With an **empty hand**, the second press (H or B) **clears the area** instead of filling it (J works like H).
 - Cheats can be turned off in the options. In multiplayer, they are limited to players in the host's **admin list**.
 
 ### Inventories (Mouse Tweaks style)
