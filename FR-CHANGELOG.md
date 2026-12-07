@@ -66,8 +66,93 @@
   - (projet) `FR-creer-installateur.bat` / `EN-create-installer.bat`
 - Les guides d'installation FR et EN pointent vers les nouveaux noms.
 
+### Version compilée
+- Nouveau dossier `Easy_mp-compiled` dans la distribution :
+  - `Easy_mp-classes` contient les 128 classes du mod, compilées et réobfusquées avec RetroMCP, à glisser dans le `minecraft.jar` d'origine (renommé en `.zip`, après avoir supprimé `META-INF`) ;
+  - `shaderpacks` contient les packs de shaders fournis ;
+  - un guide d'installation FR et EN.
+- On peut jouer au mod sans RetroMCP ni JDK.
+
+### Lanceurs RetroMCP
+- `FR-RetroMPC.bat` et `EN-RetroMPC.bat` démarrent maintenant RetroMCP avec un **JDK 8** trouvé automatiquement. Avant, Windows le lançait avec un JRE, sans compilateur, et la recompilation échouait. Si aucun JDK n'est installé, le .bat le dit.
+
+### Skins
+- Nouveau menu **Options > Skin...** :
+  - liste des skins du dossier `skins` (dans le dossier du jeu), plus le skin **par défaut (Steve)** ;
+  - aperçu **devant / dos** du skin choisi ;
+  - bouton **Importer un skin...** qui ouvre l'explorateur Windows (plusieurs fichiers possibles) et copie le skin dans le dossier `skins` ;
+  - bouton **Ouvrir le dossier**.
+- Formats acceptés : PNG **64x32** ou **64x64** (le haut est utilisé), 64 Ko max. Les fichiers invalides sont refusés avec un message.
+- Le skin s'affiche sur ton personnage (vue à la 3e personne, main en 1re personne, inventaire).
+- En multijoueur, **les autres joueurs voient ton skin** : il est envoyé à l'hôte, qui le transmet aux joueurs proches. Un changement de skin en cours de partie est visible tout de suite.
+
+### Nouveaux cheats
+- **U** : **invincibilité** (aucun dégât : mobs, chute, lave, feu, noyade...). Appuie encore sur U pour l'enlever.
+- **Y** : menu **Téléportation** avec la liste des joueurs connectés :
+  - **Aller à** : tu te téléportes vers le joueur ;
+  - **Amener ici** : le joueur est téléporté vers toi.
+  - Les deux joueurs reçoivent un message. Marche pour l'hôte et pour les joueurs admins.
+- Comme les autres cheats, U et Y demandent l'option Cheats (et d'être admin en multijoueur). L'invincibilité se coupe si les cheats sont retirés.
+
+### Mode hiver à la création du monde
+- Avant, un nouveau monde avait 1 chance sur 4 d'être en hiver. Un bouton **Hiver** dans « Créer un nouveau monde » permet maintenant de choisir :
+  - **Pas d'hiver** ;
+  - **Hiver** ;
+  - **Aléatoire 1/4** (comme avant, choix par défaut) ;
+  - **Saisons** : le monde alterne **tous les 7 jours de jeu** entre été et hiver (7 jours sans hiver, puis 7 jours d'hiver...). En hiver la neige tombe et l'eau gèle ; au printemps la neige et la glace fondent petit à petit. Un message annonce chaque changement ;
+  - **Saisons (mode sûr)** : pareil, mais l'eau qui fait pousser une **canne à sucre ne gèle jamais**, donc les cannes à sucre ne cassent pas.
+- Le mode est enregistré dans le monde. En multijoueur, la saison de l'hôte est envoyée aux joueurs.
+
+### Bouton Paisible
+- Nouveau bouton **Options > Paisible : ON/OFF**. Quand il est activé, **aucun monstre n'apparaît** : ni les spawns naturels, ni les cages à monstres des donjons. La difficulté (dégâts, faim...) ne change pas. Les monstres déjà présents restent.
+- En multijoueur, c'est le réglage de l'hôte qui compte.
+
+### Téléportation aux coordonnées (cheat)
+- Le menu **Y** a maintenant des champs **X Y Z** et un bouton **Téléporter**. Laisse Y vide pour arriver à la surface. Les champs sont pré-remplis avec ta position.
+- Marche en solo, pour l'hôte et pour les joueurs admins.
+
+### Capture isométrique
+- **Maj + F2** fait une **capture isométrique** de la zone autour de toi (environ 190 x 190 blocs, de la surface jusqu'au fond du monde, comme une maquette). Elle est enregistrée dans le dossier `screenshots` sous le nom `iso_<date>.png`.
+
+### Fours et coffres
+- Les **fours** (allumés ou non) et les **coffres** sont maintenant **tournés vers le joueur** quand on les pose. Un double coffre garde la même face avant pour ses deux moitiés. Les anciens coffres gardent leur orientation d'avant.
+- L'outil de remplissage (H) oriente aussi les fours et coffres vers toi.
+
+### Musiques
+- Nouveau menu **Options > Musique...** :
+  - liste de toutes les musiques : celles de Minecraft et **les tiennes** ;
+  - bouton **ON/OFF** pour choisir lesquelles le jeu peut jouer ;
+  - bouton **Jouer** pour écouter une musique tout de suite, et **Arrêter la musique** ;
+  - bouton **Ouvrir le dossier**.
+- Ajoute tes musiques dans le dossier `music` du jeu, en **.ogg** (conseillé) ou **.wav**.
+
+### Éditeur de monde (chunks et réglages)
+- Dans **Solo**, nouveau bouton **Éditeur de monde...**, avec deux onglets.
+- Onglet **Chunks** :
+  - choisis le monde **cible** et le monde **source** (ça peut être le même monde, pour déplacer des chunks) ;
+  - une **carte vue du dessus** s'affiche (ta position en rouge) : **clic ou glisser** pour sélectionner des chunks, **Maj + glisser** pour en retirer, **clic droit** pour déplacer la carte, **molette** pour zoomer ;
+  - **Copier** : sélectionne des chunks sur la carte **source**, clique sur Copier, puis **clique sur la carte cible là où tu veux les coller** (aperçu en vert), ou **Même endroit**, puis **Coller ici**. Les chunks peuvent donc aller n'importe où : par ex. le chunk -47, 25 peut devenir le chunk 10, -3. Les entités et les coffres/fours qu'ils contiennent suivent ;
+  - **Supprimer** : efface les chunks sélectionnés du monde affiché. Ils seront générés à nouveau quand tu y retourneras.
+  - **Générer** : crée tout de suite les chunks sélectionnés **qui sont vides**, avec la graine et les réglages du monde affiché (terrain Alpha ou Infdev, hiver...). Les arbres et minerais sont ajoutés là où les chunks voisins existent déjà ; sur les bords, ils le seront quand le jeu générera les voisins.
+- Avant chaque copie ou suppression, les anciens chunks sont **sauvegardés** dans un dossier `chunk-backup-<date>` du monde. Les chunks vides dans la source sont ignorés.
+- La carte montre tout le monde, jusqu'à 2048 x 2048 chunks autour de ta position (les grands mondes sont affichés en plus petit).
+- Onglet **Monde** :
+  - **renommer** le monde ;
+  - changer son **mode d'hiver** : pas d'hiver, hiver, saisons, saisons (mode sûr) ;
+  - voir son terrain (Alpha ou Infdev), le jour en cours et la graine ;
+  - **Enregistrer** modifie le `level.dat` (l'ancien est gardé en `level.dat_old`).
+
+### Génération Infdev 20100415
+- Nouveau bouton **Terrain : Alpha / Infdev 20100415** dans « Créer un nouveau monde ».
+- Le terrain Infdev est le générateur d'origine de la version Infdev du 15 avril 2010, porté depuis le jeu décompilé : grandes falaises, surplombs et îles flottantes, mer au niveau 64, pas de grottes, seulement des minerais et de grands arbres. Les chunks font 128 blocs de haut, comme à l'époque.
+- Le choix est enregistré dans le monde : les nouveaux chunks restent générés en Infdev.
+- Compatible avec le mode hiver (neige au sol en hiver) et les saisons.
+
+### Corrections
+- Écran de mort : le score affichait « &e0 » (bug du jeu original) ; il s'affiche maintenant en jaune.
+
 ### Compatibilité
-- Le protocole multijoueur passe en **version 3**. Tous les joueurs doivent avoir cette version pour jouer ensemble.
+- Le protocole multijoueur passe en **version 5**. Tous les joueurs doivent avoir cette version pour jouer ensemble.
 
 ---
 
@@ -77,6 +162,8 @@
 - **Hauteur du monde doublée : 256 blocs** au lieu de 128 (génération, éclairage, rendu, sauvegarde, arbres, portes...).
 - Les chunks sont chargés autour de **chaque joueur** et déchargés quand ils sont loin de tout le monde, ce qui permet le multijoueur.
 - Correction d'un plantage (*StackOverflowError*) de l'éclairage quand on remplit une très grande zone.
+- **Terrain au choix** à la création : Alpha ou Infdev 20100415 (voir partie 1).
+- **Mode hiver au choix** à la création : pas d'hiver, hiver, aléatoire 1/4, saisons, saisons (mode sûr) (voir partie 1).
 - Un **convertisseur de monde** (.bat) transforme une copie d'un monde moddé en monde lisible par le jeu original. Tout ce qui est au-dessus de y=127 est retiré, et le monde de départ n'est jamais modifié.
 
 ### Gameplay et blocs
@@ -94,7 +181,7 @@
 
 ### Commandes et raccourcis
 - **F5** : vue à la 3e personne (de dos, puis de face).
-- **F2** : capture d'écran.
+- **F2** : capture d'écran. **Maj + F2** : capture isométrique.
 - **F11** : plein écran.
 - **F1** : cacher l'interface.
 - **F3 + H** : infos avancées (id, durabilité) dans les infobulles.
@@ -107,6 +194,7 @@
 ### Cheats (option « Cheats » dans les options)
 - **F7** : menu créatif avec tous les blocs et objets (voir partie 1).
 - **G** : vol. **Flèche haut/bas** : vitesse de vol.
+- **U** : invincibilité. **Y** : téléportation vers un joueur, d'un joueur vers soi, ou à des coordonnées (voir partie 1).
 - **H** : outil de remplissage. On appuie sur H là où on se trouve (premier coin), on se déplace, puis on rappuie sur H (second coin) : la zone se remplit avec le bloc tenu en main (jusqu'à 1 000 000 de blocs). Maj + H annule.
 - Les cheats peuvent être coupés dans les options. En multijoueur, ils sont réservés aux joueurs de la **liste d'admins** de l'hôte.
 
@@ -156,6 +244,7 @@
   - heure, neige, remplissage (H).
 - **Sauvegarde** de l'inventaire et de la position de chaque joueur dans le monde de l'hôte.
 - **Chat vocal de proximité** (voir partie 1).
+- **Skins personnalisés** visibles par tous (voir partie 1).
 - Seuls des joueurs qui ont **exactement la même version** du mod peuvent jouer ensemble (vérification automatique).
 - L'ancien écran « Connexion directe » reste disponible.
 
@@ -165,4 +254,5 @@
 ### Outils fournis
 - Installateur et désinstallateur du patch (FR/EN). L'installation transforme une version originale décompilée avec RetroMCP en version moddée ; la désinstallation la remet exactement comme l'originale.
 - Convertisseur de monde moddé vers original (FR/EN).
-- Lanceur RetroMCP (FR/EN).
+- Lanceur RetroMCP (FR/EN), qui utilise automatiquement un JDK 8.
+- **Version compilée** à glisser dans le `minecraft.jar`, sans RetroMCP (FR/EN).
