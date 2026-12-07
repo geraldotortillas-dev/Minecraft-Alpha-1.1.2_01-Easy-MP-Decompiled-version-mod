@@ -66,8 +66,93 @@
   - (project) `FR-creer-installateur.bat` / `EN-create-installer.bat`
 - The FR and EN installation guides point to the new names.
 
+### Compiled version
+- New `Easy_mp-compiled` folder in the distribution:
+  - `Easy_mp-classes` holds the 128 mod classes, compiled and reobfuscated with RetroMCP, to drag into the original `minecraft.jar` (renamed to `.zip`, after deleting `META-INF`);
+  - `shaderpacks` holds the included shader packs;
+  - an FR and EN installation guide.
+- The mod can be played without RetroMCP or a JDK.
+
+### RetroMCP launchers
+- `FR-RetroMPC.bat` and `EN-RetroMPC.bat` now start RetroMCP with a **JDK 8** found automatically. Before, Windows started it with a JRE, which has no compiler, so recompiling failed. If no JDK is installed, the .bat says so.
+
+### Skins
+- New **Options > Skin...** menu:
+  - list of the skins in the `skins` folder (in the game folder), plus the **default skin (Steve)**;
+  - **front / back** preview of the chosen skin;
+  - **Import a skin...** button, which opens the Windows file picker (several files at once) and copies the skin into the `skins` folder;
+  - **Open Folder** button.
+- Accepted formats: **64x32** or **64x64** PNG (the top half is used), 64 KB max. Invalid files are refused with a message.
+- The skin shows on your character (third-person view, first-person hand, inventory).
+- In multiplayer, **other players see your skin**: it is sent to the host, which forwards it to nearby players. Changing skin during a game shows up right away.
+
+### New cheats
+- **U**: **invincibility** (no damage at all: mobs, falls, lava, fire, drowning...). Press U again to turn it off.
+- **Y**: **Teleport** menu listing the connected players:
+  - **Go to**: you teleport to that player;
+  - **Bring here**: that player is teleported to you.
+  - Both players get a message. Works for the host and for admin players.
+- Like the other cheats, U and Y need the Cheats setting (and being admin in multiplayer). Invincibility turns off if cheats are taken away.
+
+### Winter mode when creating a world
+- Before, a new world had a 1 in 4 chance to be in winter. A **Winter** button in "Create New World" now lets you choose:
+  - **Not winter mode**;
+  - **Winter mode**;
+  - **Random 1/4** (as before, the default);
+  - **Seasons**: the world switches **every 7 in-game days** between summer and winter (7 days without winter, then 7 days of winter...). In winter snow falls and water freezes; in spring snow and ice slowly melt. A message announces each change;
+  - **Seasons (safe mode)**: the same, but water that keeps **sugar cane** alive **never freezes**, so sugar cane doesn't break.
+- The mode is saved in the world. In multiplayer, the host's season is sent to the players.
+
+### Peaceful button
+- New **Options > Peaceful: ON/OFF** button. When on, **no monster spawns**: neither natural spawns nor dungeon monster spawners. Difficulty (damage...) doesn't change. Monsters already there stay.
+- In multiplayer, the host's setting is the one that counts.
+
+### Teleport to coordinates (cheat)
+- The **Y** menu now has **X Y Z** fields and a **Teleport** button. Leave Y empty to land on the surface. The fields start with your position.
+- Works in singleplayer, for the host and for admin players.
+
+### Isometric screenshot
+- **Shift + F2** takes an **isometric screenshot** of the area around you (about 190 x 190 blocks, from the surface down to the bottom of the world, like a diorama). It is saved in the `screenshots` folder as `iso_<date>.png`.
+
+### Furnaces and chests
+- **Furnaces** (lit or not) and **chests** now **face the player** when placed. A double chest keeps the same front for both halves. Old chests keep their previous orientation.
+- The fill tool (H) also turns furnaces and chests toward you.
+
+### Music
+- New **Options > Music...** menu:
+  - list of every track: Minecraft's and **your own**;
+  - **ON/OFF** button to choose which ones the game can play;
+  - **Play** button to listen to a track right away, and **Stop the music**;
+  - **Open Folder** button.
+- Add your music to the game's `music` folder, as **.ogg** (recommended) or **.wav**.
+
+### World editor (chunks and settings)
+- In **Singleplayer**, new **World editor...** button, with two tabs.
+- **Chunks** tab:
+  - pick the **target** world and the **source** world (they can be the same world, to move chunks around);
+  - a **top-down map** is shown (your position in red): **click or drag** to select chunks, **Shift + drag** to unselect, **right drag** to move the map, **wheel** to zoom;
+  - **Copy**: select chunks on the **source** map, click Copy, then **click on the target map where you want them** (green preview), or **Same place**, then **Paste here**. Chunks can go anywhere: e.g. chunk -47, 25 can become chunk 10, -3. The entities and chests/furnaces inside them move with them;
+  - **Delete**: erases the selected chunks of the shown world. They are generated again when you go back there.
+  - **Generate**: creates right away the selected chunks **that are empty**, with the seed and settings of the shown world (Alpha or Infdev terrain, winter...). Trees and ores are added where the neighbouring chunks already exist; on the edges, they will be when the game generates the neighbours.
+- Before every copy or delete, the old chunks are **backed up** in a `chunk-backup-<date>` folder of the world. Chunks that are empty in the source are skipped.
+- The map shows the whole world, up to 2048 x 2048 chunks around your position (big worlds are drawn smaller).
+- **World** tab:
+  - **rename** the world;
+  - change its **winter mode**: not winter, winter, seasons, seasons (safe mode);
+  - see its terrain (Alpha or Infdev), current day and seed;
+  - **Save** updates `level.dat` (the old one is kept as `level.dat_old`).
+
+### Infdev 20100415 generation
+- New **Terrain: Alpha / Infdev 20100415** button in "Create New World".
+- Infdev terrain is the original generator of the April 15, 2010 Infdev version, ported from the decompiled game: huge cliffs, overhangs and floating islands, sea at level 64, no caves, only ores and big trees. Chunks are 128 blocks high, like back then.
+- The choice is saved in the world: new chunks keep being generated as Infdev.
+- Works with winter mode (snow on the ground in winter) and seasons.
+
+### Fixes
+- Death screen: the score showed "&e0" (bug of the original game); it now shows in yellow.
+
 ### Compatibility
-- The multiplayer protocol moves to **version 3**. Every player needs this version to play together.
+- The multiplayer protocol moves to **version 5**. Every player needs this version to play together.
 
 ---
 
@@ -77,6 +162,8 @@
 - **World height doubled: 256 blocks** instead of 128 (generation, lighting, rendering, saving, trees, doors...).
 - Chunks are loaded around **every player** and unloaded when they are far from everyone, which makes multiplayer possible.
 - Fixed a lighting crash (*StackOverflowError*) when filling a very large area.
+- **Terrain of your choice** when creating a world: Alpha or Infdev 20100415 (see part 1).
+- **Winter mode of your choice** when creating a world: not winter, winter, random 1/4, seasons, seasons (safe mode) (see part 1).
 - A **world converter** (.bat) turns a copy of a modded world into a world the original game can read. Everything above y=127 is removed, and the source world is never changed.
 
 ### Gameplay and blocks
@@ -94,7 +181,7 @@
 
 ### Controls and shortcuts
 - **F5**: third-person view (from behind, then from the front).
-- **F2**: screenshot.
+- **F2**: screenshot. **Shift + F2**: isometric screenshot.
 - **F11**: fullscreen.
 - **F1**: hide the interface.
 - **F3 + H**: advanced info (id, durability) in tooltips.
@@ -107,6 +194,7 @@
 ### Cheats ("Cheats" setting in the options)
 - **F7**: creative menu with every block and item (see part 1).
 - **G**: flight. **Up/Down arrows**: flight speed.
+- **U**: invincibility. **Y**: teleport to a player, bring a player to you, or go to coordinates (see part 1).
 - **H**: fill tool. Press H where you stand (first corner), move, then press H again (second corner): the area is filled with the block in your hand (up to 1,000,000 blocks). Shift + H cancels.
 - Cheats can be turned off in the options. In multiplayer, they are limited to players in the host's **admin list**.
 
@@ -156,6 +244,7 @@
   - time, snow, fill (H).
 - **Saving** of each player's inventory and position in the host's world.
 - **Proximity voice chat** (see part 1).
+- **Custom skins** that everyone can see (see part 1).
 - Only players with **exactly the same version** of the mod can play together (checked automatically).
 - The old "Direct connect" screen is still available.
 
@@ -165,4 +254,5 @@
 ### Included tools
 - Patch installer and uninstaller (FR/EN). Installing turns an original version decompiled with RetroMCP into the modded version; uninstalling puts it back exactly like the original.
 - Modded-to-original world converter (FR/EN).
-- RetroMCP launcher (FR/EN).
+- RetroMCP launcher (FR/EN), which automatically uses a JDK 8.
+- **Compiled version** to drag into `minecraft.jar`, without RetroMCP (FR/EN).
