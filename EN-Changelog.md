@@ -113,6 +113,8 @@
 
 ### Isometric screenshot
 - **Shift + F2** takes an **isometric screenshot** of the area around you (about 190 x 190 blocks, from the surface down to the bottom of the world, like a diorama). It is saved in the `screenshots` folder as `iso_<date>.png`.
+- **Choice of density**: Options > **Iso screenshot: 8 px/block** (2, 4, 8, 16 or 32 pixels per block). The same setting is used by the world editor's iso render ("Iso: 8 px/block" button in the World tab). The picture is written in bands, so even 32 px/block fits in memory.
+- Blocks have their real shape: **stairs** as steps (wood and stone, all 4 directions), **fences** with their post and bars joined to the neighbours, **wall torches** leaning against the wall, **ladders** flat against the wall, doors, pressure plates, snow... at their real size, **signs** on their stick or hanging on the wall, **levers** with their base, **fire** as flames, **water and lava** at the right height for their level, see-through **ice**, **cactus** slightly thinner than the block (like in game).
 
 ### Furnaces and chests
 - **Furnaces** (lit or not) and **chests** now **face the player** when placed. A double chest keeps the same front for both halves. Old chests keep their previous orientation.

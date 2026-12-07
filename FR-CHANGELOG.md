@@ -113,6 +113,8 @@
 
 ### Capture isométrique
 - **Maj + F2** fait une **capture isométrique** de la zone autour de toi (environ 190 x 190 blocs, de la surface jusqu'au fond du monde, comme une maquette). Elle est enregistrée dans le dossier `screenshots` sous le nom `iso_<date>.png`.
+- **Densité au choix** : Options > **Capture iso : 8 px/bloc** (2, 4, 8, 16 ou 32 pixels par bloc). Le même réglage sert au rendu iso de l'éditeur de monde (bouton « Iso : 8 px/bloc » dans l'onglet Monde). L'image est écrite par bandes, donc même 32 px/bloc passe en mémoire.
+- Les blocs ont leur vraie forme : **escaliers** en marches (bois et pierre, dans les 4 sens), **barrières** avec leur poteau et leurs barres reliées aux voisines, **torches murales** penchées contre le mur, **échelles** plaquées contre le mur, portes, plaques de pression, neige... à leur vraie taille, **panneaux** sur leur bâton ou accrochés au mur, **leviers** avec leur socle, **feu** en flammes, **eau et lave** à la bonne hauteur selon leur niveau, **glace** transparente, **cactus** un peu plus fin que le bloc (comme en jeu).
 
 ### Fours et coffres
 - Les **fours** (allumés ou non) et les **coffres** sont maintenant **tournés vers le joueur** quand on les pose. Un double coffre garde la même face avant pour ses deux moitiés. Les anciens coffres gardent leur orientation d'avant.
